@@ -1,11 +1,5 @@
 # Netsensia Deployment Pipeline
 
-## Terminology
-
-|Term|Description|Example|
-|----|-----------|-------|
-|`product`|The name of the project within which one or more services are grouped|directorzone,tennisform-widget|
-|`component`|A service belonging to the product|api,frontend|
-|`environment`|The deployment environment|aat,prod,demo|
+The deployment pipeline is a set of tools and processes to get code from development into a production environment using continuous integration and deployment.
 
 
