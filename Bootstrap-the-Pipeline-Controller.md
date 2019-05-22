@@ -1,5 +1,13 @@
 # Bootstrap the Concourse Controller
 
+## Prerequisites
+
+To use the opinionated pipeline initialiser, you will need:
+
+* [A Concourse and CredHub Server](https://github.com/chris-moreton/concourse-pipeline-initialiser/wiki/Creating-a-Concourse-CI-Server)
+* The Fly CLI (download from the Concourse Server)
+* [The CredHub CLI](https://github.com/cloudfoundry-incubator/credhub-cli)
+
 Before we can initialise the pipeline controller, some secrets need to be added to CredHub.
 
 ## Login to CredHub
