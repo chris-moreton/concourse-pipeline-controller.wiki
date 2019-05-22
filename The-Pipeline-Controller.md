@@ -8,6 +8,4 @@ When an update is detected, the updated pipeline configuration is applied and th
 
 This allows developers working on the specified Git repositories to manage the pipeline without needing to install anything on their local machines.
 
-It also enforces a consistency of pipeline configuration across projects.
-
-Not in place yet, this controller will also provide common components for pipelines to bring further conistency across projects and to provide out-of-the-box solutions for service developers.
+It also encourages a consistency of pipeline configuration across projects.
