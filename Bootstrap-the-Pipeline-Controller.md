@@ -1,5 +1,3 @@
-# Bootstrap the Concourse Controller
-
 ## Prerequisites
 
 If have access to a Concourse server that is running the pipeline controller, this page will help you to initialise the pipeline controller.
