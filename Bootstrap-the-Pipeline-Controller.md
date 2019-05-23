@@ -73,7 +73,8 @@ You can find these values using
 Then, store them
 
     credhub set -n /concourse/main/pipeline-controller/CREDHUB_CLIENT --type value --value ...
-    credhub set -n /concourse/main/pipeline-controller/CREDHUB_SECRET --type value --value ...   
+    credhub set -n /concourse/main/pipeline-controller/CREDHUB_SECRET --type value --value ...
+    credhub set -n /concourse/main/pipeline-controller/CONCOURSE_HOST --type value --value concourse.example.com   
 
 Set the Cloud Foundry credentials
 
