@@ -56,7 +56,7 @@ This is to avoid getting rate limited by GitHub, which happens very quickly when
              
     credhub set -n /concourse/main/pipeline-controller/GITHUB_API_TOKEN --type value --value <secret>
     
-### Set the name of an S3 bucket to store stat
+### Set the name of an S3 bucket to store state
 
 This must be readable and writable by the AWS user above
 
