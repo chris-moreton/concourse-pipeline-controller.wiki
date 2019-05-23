@@ -1,4 +1,4 @@
-# Netsensia Deployment Pipeline
+# Concourse
 
 Netsensia uses [Concourse CI](https://concourse-ci.org/) to deploy projects.
 
@@ -17,4 +17,6 @@ The Netsensia Pipeline Controller is a special pipeline consisting of one job wh
 This avoids the two-step process of requiring a developer to initiate the pipeline and then push to GitHub.
 
 It also provides some rules for creating pipelines, thereby encouraging consistency across projects.
+
+The documentation in this Wiki also outlines various practices that can be followed to take advantage of some CredHub secrets provided by the controller, lessening the need for configuration and secret management in application pipelines.
 
