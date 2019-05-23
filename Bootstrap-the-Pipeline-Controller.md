@@ -25,7 +25,7 @@ Before we can initialise the pipeline controller, some secrets need to be added 
 Ensure the control-tower AWS user's credentials are the default profile in ~/.aws/credentials, then
 
 ```
-eval $(control-tower info --iaas aws --env --region eu-west-2 netsensia-concourse)
+eval $(control-tower info --iaas aws --env --region eu-west-2 $CONCOURSE_NAME)
 ```
 
 ## Set Secrets
