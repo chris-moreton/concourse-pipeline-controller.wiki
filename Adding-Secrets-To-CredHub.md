@@ -1,5 +1,3 @@
-# Adding Secrets To CredHub
-
 ## Prerequisites
 
 You have installed the [Concourse Server](https://github.com/chris-moreton/concourse-pipeline-initialiser/wiki/Creating-a-Concourse-CI-Server)
