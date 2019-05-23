@@ -61,7 +61,14 @@ This is to avoid getting rate limited by GitHub, which happens very quickly when
 This must be readable and writable by the AWS user above
 
     credhub set -n /concourse/main/pipeline-controller/STATE_BUCKET --type value --value <e.g. netsensia-concourse-state>
-            
+
+## Store CredHub Client and Secret
+
+We store these so that applications can use CredHub to access secrets while building their own infrastructure.
+
+    credhub set -n /concourse/main/pipeline-controller/CREDHUB_CLIENT --type value --value ...
+    credhub set -n /concourse/main/pipeline-controller/CREDHUB_SECRET --type value --value ...   
+    
 ## Initialise the Pipeline Controller
 
 To set this up on a new Concourse instance, you'll need a fork of this project, as you will need to make changes to the config.yml file and push it to GitHub.
