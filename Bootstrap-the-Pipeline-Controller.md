@@ -2,7 +2,9 @@
 
 ## Prerequisites
 
-To use the opinionated pipeline initialiser, you will need:
+If have access to a Concourse server that is running the pipeline controller, this page will help you to initialise the pipeline controller.
+
+To use the pipeline controller, you will need:
 
 * [A Concourse and CredHub Server](https://github.com/chris-moreton/concourse-pipeline-initialiser/wiki/Creating-a-Concourse-CI-Server)
 * The Fly CLI (download from the Concourse Server)
@@ -22,26 +24,37 @@ $(control-tower info --iaas aws --env --region eu-west-2 netsensia-concourse)
 
 Set the following CredHub secrets. They're not all necessarily secret, but this is a simple way to centralise the configuration.
 
-    # The AWS user credentials of the user used by Control Tower
-    /concourse/main/pipeline-initialiser/AWS_ACCESS_KEY_ID 
-    /concourse/main/pipeline-initialiser/AWS_SECRET_ACCESS_KEY      
-    
-     # The password for the Concourse "admin" user
-    /concourse/main/pipeline-initialiser/CONCOURSE_ADMIN_PASSWORD  
-    
-    # The deploy key for this repository - store as the "ssh" type
-    /concourse/main/pipeline-initialiser/GITHUB_DEPLOY_KEY        
-      
-    # The GitHub account where this repository is forked
-    /concourse/main/pipeline-initialiser/GITHUB_OWNER
-    
-    # An API token with repository access - this is to avoid getting rate limited by GitHub             
-    /concourse/main/pipeline-initialiser/GITHUB_API_TOKEN     
-    
-    # The name of an S3 bucket to store state - must be readable and writable by the AWS user above             
-    /concourse/main/pipeline-initialiser/STATE_BUCKET   
+### Set the AWS user credentials of the user used by Control Tower
 
-### Initialise the Pipeline Controller
+    credhub set -n /concourse/main/pipeline-controller/AWS_ACCESS_KEY_ID --type value --value <secret>
+    credhub set -n /concourse/main/pipeline-controller/AWS_SECRET_ACCESS_KEY --type value --value <secret>
+    
+### Set the password for the Concourse "admin" user
+    credhub set -n /concourse/main/pipeline-controller/CONCOURSE_ADMIN_PASSWORD --type value --value <secret>
+    
+### Set the deploy key for this repository
+
+Note that this is stored as the "ssh" type
+
+    credhub set -n /concourse/main/pipeline-controller/GITHUB_DEPLOY_KEY --type ssh --private <path/to/private/key> --public <path/to/public/key>    
+      
+### Set the owner of the GitHub account where this repository is forked
+
+    credhub set -n /concourse/main/pipeline-controller/GITHUB_OWNER --type value --value <e.g. chris-moreton>
+    
+### Set an API token with repository access
+
+This is to avoid getting rate limited by GitHub, which happens very quickly when running pipelines that use git resources.
+             
+    credhub set -n /concourse/main/pipeline-controller/GITHUB_API_TOKEN --type value --value <secret>
+    
+### Set the name of an S3 bucket to store stat
+
+This must be readable and writable by the AWS user above
+
+    credhub set -n /concourse/main/pipeline-controller/STATE_BUCKET --type value --value <e.g. netsensia-concourse-state>
+            
+## Initialise the Pipeline Controller
 
 To set this up on a new Concourse instance, you'll need a fork of this project, as you will need to make changes to the config.yml file and push it to GitHub.
 
@@ -55,5 +68,5 @@ CONCOURSE_ADMIN_PASSWORD=[YOUR_PASSWORD_HERE]
 To bootstrap the pipeline initialiser, you need to run:
 
     cd devops/concourse/
-     ./init-me.sh
+    ./init-me.sh
   
