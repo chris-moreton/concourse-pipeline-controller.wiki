@@ -1,5 +1,3 @@
-# Concourse
-
 Netsensia uses [Concourse CI](https://concourse-ci.org/) to deploy projects.
 
 A deployment pipeline is a bunch of connected jobs that get code from development into a production environment using continuous integration and deployment.
