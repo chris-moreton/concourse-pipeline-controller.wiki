@@ -77,7 +77,7 @@ Then, store them
 
 Set the Cloud Foundry credentials
 
-    credhub set -n /concourse/main/CLOUD_FOUNDRY_DEPLOY_USER --type user --username chris@netsensia.com --password EXAMPLEPASSWORD
+    credhub set -n /concourse/main/CLOUD_FOUNDRY_DEPLOY_USER --type user --username EXAMPLE_USER --password EXAMPLE_PASSWORD
 
 ## Initialise the Pipeline Controller
 
