@@ -39,13 +39,7 @@ Set the following CredHub secrets. They're not all necessarily secret, but this 
     
 ### Set the password for the Concourse "admin" user
     credhub set -n /concourse/main/pipeline-controller/CONCOURSE_ADMIN_PASSWORD --type value --value <secret>
-    
-### Set the deploy key for this repository
-
-Note that this is stored as the "ssh" type
-
-    credhub set -n /concourse/main/pipeline-controller/GITHUB_DEPLOY_KEY --type ssh --private <path/to/private/key> --public <path/to/public/key>    
-      
+       
 ### Set the owner of the GitHub account where this repository is forked
 
     credhub set -n /concourse/main/pipeline-controller/GITHUB_OWNER --type value --value <e.g. chris-moreton>
