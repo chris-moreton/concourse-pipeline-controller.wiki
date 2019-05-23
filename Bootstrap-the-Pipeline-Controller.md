@@ -64,7 +64,11 @@ This must be readable and writable by the AWS user above
 
 ## Store CredHub Client and Secret
 
-We store these so that applications can use CredHub to access secrets while building their own infrastructure.
+We store these so that applications can use CredHub to access secrets while building their own infrastructure
+
+You can find these values using
+
+    control-tower info --iaas aws --env --region eu-west-2 $CONCOURSE_NAME
 
     credhub set -n /concourse/main/pipeline-controller/CREDHUB_CLIENT --type value --value ...
     credhub set -n /concourse/main/pipeline-controller/CREDHUB_SECRET --type value --value ...   
