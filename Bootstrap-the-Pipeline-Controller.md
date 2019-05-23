@@ -8,6 +8,16 @@ To use the pipeline controller, you will need:
 * The Fly CLI (download from the Concourse Server)
 * [The CredHub CLI](https://github.com/cloudfoundry-incubator/credhub-cli)
 
+The following environment variables should be set
+
+```
+CONCOURSE_SERVER=https://concourse.example.com
+CONCOURSE_ADMIN_PASSWORD=[YOUR_PASSWORD_HERE]
+CONCOURSE_NAME=netsensia-concourse
+```
+
+The CONCOURSE_NAME is the name of the Concourse instance that you set when creating the Concourse server with [Control Tower](https://github.com/EngineerBetter/control-tower).
+
 Before we can initialise the pipeline controller, some secrets need to be added to CredHub.
 
 ## Login to CredHub
@@ -15,7 +25,7 @@ Before we can initialise the pipeline controller, some secrets need to be added 
 Ensure the control-tower AWS user's credentials are the default profile in ~/.aws/credentials, then
 
 ```
-$(control-tower info --iaas aws --env --region eu-west-2 netsensia-concourse)
+eval $(control-tower info --iaas aws --env --region eu-west-2 netsensia-concourse)
 ```
 
 ## Set Secrets
@@ -55,13 +65,6 @@ This must be readable and writable by the AWS user above
 ## Initialise the Pipeline Controller
 
 To set this up on a new Concourse instance, you'll need a fork of this project, as you will need to make changes to the config.yml file and push it to GitHub.
-
-The following environment variables should be set
-
-```
-CONCOURSE_SERVER=https://concourse.example.com
-CONCOURSE_ADMIN_PASSWORD=[YOUR_PASSWORD_HERE]
-```
 
 To bootstrap the pipeline initialiser, you need to run:
 
