@@ -70,6 +70,8 @@ You can find these values using
 
     control-tower info --iaas aws --env --region eu-west-2 $CONCOURSE_NAME
 
+Then, store them
+
     credhub set -n /concourse/main/pipeline-controller/CREDHUB_CLIENT --type value --value ...
     credhub set -n /concourse/main/pipeline-controller/CREDHUB_SECRET --type value --value ...   
     
