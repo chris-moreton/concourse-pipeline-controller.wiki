@@ -43,31 +43,31 @@ eval $(control-tower info --iaas aws --env --region eu-west-2 $CONCOURSE_NAME)
 
 Set the following CredHub secrets. They're not all necessarily secret, but this is a simple way to centralise the configuration.
 
-### Set the AWS user credentials of the user used by Control Tower
+#### Set the AWS user credentials of the user used by Control Tower
 
     credhub set -n /concourse/main/pipeline-controller/AWS_ACCESS_KEY_ID --type value --value <secret>
     credhub set -n /concourse/main/pipeline-controller/AWS_SECRET_ACCESS_KEY --type value --value <secret>
 
-### Set the password for the Concourse "admin" user
+#### Set the password for the Concourse "admin" user
     credhub set -n /concourse/main/pipeline-controller/CONCOURSE_ADMIN_PASSWORD --type value --value <secret>
 
-### Set the owner of the GitHub account where this repository is forked
+#### Set the owner of the GitHub account where this repository is forked
 
     credhub set -n /concourse/main/pipeline-controller/GITHUB_OWNER --type value --value <e.g. chris-moreton>
 
-### Set an API token with repository access
+#### Set an API token with repository access
 
 This is to avoid getting rate limited by GitHub, which happens very quickly when running pipelines that use git resources.
              
     credhub set -n /concourse/main/pipeline-controller/GITHUB_API_TOKEN --type value --value <secret>
 
-### Set the name of an S3 bucket to store state
+#### Set the name of an S3 bucket to store state
 
 This must be readable and writable by the AWS user above
 
     credhub set -n /concourse/main/pipeline-controller/STATE_BUCKET --type value --value <e.g. netsensia-concourse-state>
 
-## Store CredHub Client and Secret
+#### Store CredHub Client and Secret
 
 We store these so that applications can use CredHub to access secrets while building their own infrastructure
 
