@@ -84,6 +84,7 @@ Then, store them
 Set the Cloud Foundry credentials
 
     credhub set -n /concourse/main/pipeline-controller/CLOUD_FOUNDRY_ORGANISATION_NAME --type value ---value <example>
+    credhub set -n /concourse/main/pipeline-controller/CLOUD_FOUNDRY_ORGANISATION_GUID --type value ---value <example-guid>
     credhub set -n /concourse/main/pipeline-controller/CLOUD_FOUNDRY_DEPLOY_USER --type user --username EXAMPLE_USER --password EXAMPLE_PASSWORD
 
 ## Initialise the Pipeline Controller
